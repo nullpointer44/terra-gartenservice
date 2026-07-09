@@ -1,54 +1,58 @@
 # CLAUDE.md — Terra Gartenservice Website
 
-Moderne einseitige Website (One-Pager) für **Terra Gartenservice** (Garten- &
-Landschaftsbau, Bochum). Eigenständiges Projekt, baut auf dem Branding des Flyers auf
+Moderne **Mehrseiten-Website** für **Terra Gartenservice** (Garten- & Landschaftsbau,
+Bochum). Eigenständiges Projekt, baut auf dem Branding des Flyers auf
 (`~/Documents/claude/Gartenlandschaft_Flyer/`). Ziel laut User: „super übersichtlich,
-modern, ansprechend, aber nicht übertrieben".
+modern, ansprechend, aber nicht übertrieben". Auf Wunsch (2026-07-09) vom
+Scroll-One-Pager auf echte, per Menü verlinkte Einzelseiten umgestellt.
 
 ## Stil (identisch zum Flyer)
 Hell, warm, freundlich. Creme-Grund `#f4efe2`, Naturgrün `#317d40`/`#184a24`,
-Terrakotta-Akzent `#d1602f`, weiße Karten, grüne Kontaktsektion. Fonts:
-Space Grotesk (Display) + Manrope (Body). Logo = grünes Signet mit Spross
-(`assets/logo_mark.svg`, aus dem Flyer übernommen).
+Terrakotta-Akzent `#d1602f`, weiße Karten, grüne Kontaktsektion. Fonts: Space Grotesk
+(Display) + Manrope (Body). Logo = grünes Signet mit Spross (`assets/logo_mark.svg`).
 
-## Struktur
-- `index.html` — komplette Seite, ein File. HTML + CSS + minimales Vanilla-JS inline,
-  kein Framework, keine Build-Tools. Abschnitte: Header (sticky) · Hero · Leistungen
-  (6) · Referenzen (6 Fotos) · Warum wir (4) · Ablauf (3 Schritte) · Kontakt
-  (Info + Formular) · Footer · Impressum/Datenschutz-Overlay.
-- `assets/` — `hero.jpg`, `g1.jpg`–`g6.jpg` (aus dem Flyer, Pexels-Platzhalter,
-  1:1 an den Leistungen ausgerichtet), `logo_mark.svg`, `logo_terra_hell.png`,
-  `logo_terra_dunkel.png`.
-- `shot.mjs` — Playwright-Screenshots (Desktop + Mobil), nutzt das Playwright aus
-  dem Flyer-Projekt (kein eigener node_modules-Install).
-- `.claude/launch.json` — statischer Server (`python3 -m http.server 8600`) auf den
-  Projektordner. Bewusst projekt-lokal, damit die Preview NICHT die fremde Config
-  im übergeordneten `claude/`-Ordner (Immobilien-Streamlit-App) greift.
+## Architektur (WICHTIG)
+Statische Mehrseiten-Site, **kein Framework, kein Node-Build**. Gemeinsame Teile stehen
+genau einmal, die HTML-Dateien werden generiert:
+- `build.py` — **Single Source of Truth für Inhalt/Struktur.** Enthält Firmendaten,
+  Navigation (`NAV`), Icons, Leistungs-/Galerie-/Warum-/Ablauf-Daten und die
+  `main_*`-Funktionen je Seite sowie `header()`/`footer()`/`cta_band()`. `python3 build.py`
+  schreibt alle `.html`. Menü/Fußzeile also nur hier ändern, nicht in 7 Dateien.
+- `style.css` — gemeinsames Aussehen für alle Seiten.
+- `app.js` — gemeinsames Verhalten (Burger-Menü, Scroll-Reveal, Formular→mailto,
+  Footer-Jahr). Als klassisches Script (kein ES-Modul), damit es auch per `file://` lädt.
+- Generierte Seiten: `index.html` (Start), `leistungen.html`, `referenzen.html`,
+  `ueber-uns.html` (Warum + Ablauf), `kontakt.html`, `impressum.html`, `datenschutz.html`.
+- `assets/` — `hero.jpg`, `g1`–`g6.jpg` (Pexels-Platzhalter, 1:1 an den Leistungen),
+  `logo_mark.svg`, `logo_terra_hell.png`, `logo_terra_dunkel.png`.
+  **`g3.jpg` = Terrassen** (2026-07-09 ersetzt: Holzterrasse mit Pergola, Pexels 7587879;
+  altes Motiv war ein unpassender Innenhof).
+- `shot.mjs` — Playwright-Verifikation: screenshotet alle Seiten via `file://`, prüft
+  Konsole, testet Navigations-Klick + Mobil-Menü. Nutzt Playwright aus dem Flyer-Projekt.
 
-## JS-Verhalten
-- Mobile-Menü (Burger) toggelt `.nav-links.open`.
-- Scroll-Reveal via IntersectionObserver. **Progressive Enhancement:** Inhalte sind
-  ohne JS und bei `prefers-reduced-motion` voll sichtbar; `opacity:0` gilt nur unter
-  `.js .reveal`. Die `js`-Klasse setzt ein Inline-Script früh im `<head>`.
-- Anfrage-Formular baut einen `mailto:`-Link an `skelkim@gmail.com` (kein Backend).
-- Footer-Jahr per JS. Impressum/Datenschutz als Overlay-Fenster (Platzhaltertexte).
+## Navigations-/JS-Verhalten
+- Menü verlinkt auf die Einzelseiten; aktive Seite bekommt `class="active"` (Unterstrich).
+- Mobiles Burger-Menü (`.nav-links.open`), Header-CTA unter 640px ausgeblendet.
+- Scroll-Reveal als **Progressive Enhancement**: Inhalte ohne JS / bei
+  `prefers-reduced-motion` voll sichtbar; `opacity:0` nur unter `.js .reveal`.
+- Anfrage-Formular baut `mailto:`-Link an `skelkim@gmail.com` (kein Backend).
+- Impressum/Datenschutz sind eigene Seiten (stabile URL), kein JS-Overlay.
 
 ## Rebuild / Vorschau
 ```bash
-# Lokaler Server (falls Preview-Tool genutzt wird, sonst reicht Doppelklick):
+python3 build.py          # Seiten aus den Bausteinen neu erzeugen
+node shot.mjs             # Screenshots aller Seiten + Konsolen-/Navigationscheck
+# Ansehen: index.html doppelklicken, oder lokaler Server:
 python3 -m http.server 8600 --directory .
-# Screenshots + Konsolencheck:
-node shot.mjs
 ```
 
 ## Offene Punkte (siehe Tasks/Todo.md)
-- **Impressum + Datenschutz**: aktuell Platzhalter → vor Online-Stellen mit echten
-  Angaben füllen (rechtliche Pflicht in DE).
+- **Impressum + Datenschutz**: Platzhalter → echte Angaben vor Launch (Pflicht in DE).
 - Echte Arbeitsfotos statt Pexels-Beispiele.
+- „15+ Jahre Erfahrung" im Hero bestätigen/anpassen.
 - Hosting + Domain `terra-gartenservice.de`; danach QR-Code im Flyer bestätigen.
-- „15+ Jahre Erfahrung" im Hero ist eine Annahme → vom Kunden bestätigen/anpassen.
 
 ## Konventionen
 - Fotos sind Platzhalter (lizenzfrei Pexels) — vor echtem Launch durch eigene ersetzen.
-- Keine Gedankenstriche (—/–) in sichtbaren Texten (User-Vorgabe).
-- Umlaute korrekt (ä, ö, ü, ß).
+- Keine Gedankenstriche (—/–) in sichtbaren Texten (User-Vorgabe); Umlaute korrekt.
+- HTML-Dateien nicht dauerhaft von Hand ändern (werden von `build.py` überschrieben).
