@@ -6,10 +6,13 @@ Bochum). Eigenständiges Projekt, baut auf dem Branding des Flyers auf
 modern, ansprechend, aber nicht übertrieben". Auf Wunsch (2026-07-09) vom
 Scroll-One-Pager auf echte, per Menü verlinkte Einzelseiten umgestellt.
 
-## Stil (identisch zum Flyer)
-Hell, warm, freundlich. Creme-Grund `#f4efe2`, Naturgrün `#317d40`/`#184a24`,
-Terrakotta-Akzent `#d1602f`, weiße Karten, grüne Kontaktsektion. Fonts: Space Grotesk
-(Display) + Manrope (Body). Logo = grünes Signet mit Spross (`assets/logo_mark.svg`).
+## Stil
+Hell, frisch, freundlich. Grund ist ein **helles Grün** `#e6f1db` (Variable `--cream`,
+Name aus der Historie; auf User-Wunsch 2026-07-09 von Creme auf Grün umgestellt),
+Naturgrün `#317d40`/`#184a24`, Terrakotta-Akzent `#d1602f`, weiße Karten `#ffffff`,
+dunkelgrüne Kontaktsektion. Fonts: Space Grotesk (Display) + Manrope (Body).
+Logo = grünes Signet mit Spross (`assets/logo_mark.svg`). Alle Farben zentral in
+`style.css` (`:root`), davon abgeleitete Verläufe: `.page-hero`, `.bg-warm`, Header-rgba.
 
 ## Architektur (WICHTIG)
 Statische Mehrseiten-Site, **kein Framework, kein Node-Build**. Gemeinsame Teile stehen
