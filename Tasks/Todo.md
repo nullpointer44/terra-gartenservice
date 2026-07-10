@@ -19,14 +19,20 @@ Moderne **Mehrseiten-Website** für **Terra Gartenservice** (Bochum), Stil wie d
       Pergola (Pexels 7587879)
 - [x] Verifikation: Playwright-Screenshots aller Seiten, 0 Konsolenfehler,
       Navigations-Klicktest OK, Mobil-Menü öffnet
+- [x] Hintergrund auf helles Grün `#e6f1db` umgestellt (User-Wunsch)
+- [x] **Online gestellt (GitHub Pages)**: Repo `nullpointer44/terra-gartenservice` (public),
+      live unter **https://nullpointer44.github.io/terra-gartenservice/** (verifiziert 200)
+- [x] ZIP-Paket zum Verschicken erstellt (`Terra_Gartenservice_Website.zip`, gitignored)
 
 ## Wartet auf User-Antwort / Kunden-Input
 - **Impressum + Datenschutz**: echte gesetzliche Angaben (Inhabername, Anschrift,
   ggf. USt-ID) — PFLICHT vor Online-Stellen.
 - Echte **Arbeitsfotos** (ersetzen hero.jpg + g1–g6.jpg).
 - „**15+ Jahre Erfahrung**" im Hero: stimmt die Zahl? Sonst anpassen/entfernen.
-- **Domain/Hosting**: `terra-gartenservice.de` wo hosten? (Vorschlag: Netlify/
-  Cloudflare Pages, Drag & Drop). Danach QR-Code im Flyer bestätigen.
+- **Eigene Domain**: aktuell läuft die Seite auf der GitHub-Pages-Adresse
+  (https://nullpointer44.github.io/terra-gartenservice/). Für `terra-gartenservice.de`
+  Domain kaufen und als Custom Domain in den Repo-Pages-Einstellungen hinterlegen.
+  Danach QR-Code im Flyer bestätigen.
 
 ## Optional / Ausbaustufen
 - [ ] Echtes Formular (Formspree o. ä.) statt mailto

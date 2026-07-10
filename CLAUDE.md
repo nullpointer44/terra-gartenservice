@@ -41,6 +41,12 @@ genau einmal, die HTML-Dateien werden generiert:
 - Anfrage-Formular baut `mailto:`-Link an `skelkim@gmail.com` (kein Backend).
 - Impressum/Datenschutz sind eigene Seiten (stabile URL), kein JS-Overlay.
 
+## Live / Hosting
+- Öffentlich unter **https://nullpointer44.github.io/terra-gartenservice/**
+  (GitHub Pages, Repo `nullpointer44/terra-gartenservice`, Quelle: Branch `main`, Root).
+- Deploy = einfach nach `main` pushen; Pages baut automatisch neu.
+- Eigene Domain `terra-gartenservice.de` später als Custom Domain in den Pages-Settings.
+
 ## Rebuild / Vorschau
 ```bash
 python3 build.py          # Seiten aus den Bausteinen neu erzeugen
